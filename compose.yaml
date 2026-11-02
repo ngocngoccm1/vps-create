@@ -1,0 +1,8 @@
+services:
+  telegram-bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in environment or .env}
+      ALLOWED_CHAT_ID: ${ALLOWED_CHAT_ID:-}
+    stop_grace_period: 15s
